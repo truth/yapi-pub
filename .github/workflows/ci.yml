@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-build-and-smoke-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure smoke script is executable
+        run: chmod +x tests/smoke.sh
+
+      - name: Build image and run smoke validation
+        run: ./tests/smoke.sh
